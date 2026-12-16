@@ -1,0 +1,9 @@
+{
+  "uuid": "jimmy-clipboard@thiagonegreiros.github.io",
+  "name": "Jimmy Clipboard",
+  "description": "Histórico do clipboard e print com edição para o app jimmy-clipboard.",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.jimmy-clipboard",
+  "url": "https://github.com/thiagonegreiros/jimmy-clipboard",
+  "version": 1
+}

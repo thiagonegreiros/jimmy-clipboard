@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.jimmy-clipboard" path="/org/gnome/shell/extensions/jimmy-clipboard/">
+    <key name="toggle-history" type="as">
+      <default><![CDATA[['<Super>v']]]></default>
+      <summary>Abrir ou fechar o histórico do clipboard</summary>
+    </key>
+    <key name="capture" type="as">
+      <default><![CDATA[['<Shift><Super>s']]]></default>
+      <summary>Tirar um print e abrir o editor</summary>
+    </key>
+  </schema>
+</schemalist>

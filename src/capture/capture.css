@@ -1,0 +1,130 @@
+body[data-window="capture"] {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  user-select: none;
+}
+
+.jc-cap {
+  position: fixed;
+  inset: 0;
+  font-family: system-ui, "Cantarell", sans-serif;
+}
+
+.jc-cap-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.jc-cap-toolbar {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 16px);
+  box-sizing: border-box;
+  padding: 6px;
+  background: #242424;
+  color: #f2f2f2;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.jc-cap-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.jc-cap-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.jc-cap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.jc-cap-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.jc-cap-btn[aria-pressed="true"],
+.jc-cap-btn[aria-checked="true"] {
+  background: #3584e4;
+  color: #fff;
+}
+
+.jc-cap-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.jc-cap-dot {
+  display: block;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.jc-cap-swatch {
+  width: 20px;
+  height: 20px;
+  margin: 0 2px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.jc-cap-swatch[aria-checked="true"] {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.jc-cap-text {
+  position: absolute;
+  box-sizing: content-box;
+  min-width: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 1px dashed #3584e4;
+  background: transparent;
+  caret-color: currentColor;
+}
+
+.jc-cap-error {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(640px, calc(100vw - 32px));
+  padding: 6px 6px 6px 14px;
+  background: #242424;
+  color: #f2f2f2;
+  border-left: 3px solid #e01b24;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+}
