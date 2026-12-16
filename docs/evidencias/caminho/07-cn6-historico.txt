@@ -1,0 +1,3 @@
+# CN6: Super+V
+janelas: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:history\\",\\"jimmy-clipboard\\",true,true,800,340,420,560,false]]"')
+topo do histórico no banco: ('text', '/home/negreiros/.cache/jimmy-prova/Imagens/Screenshots/jimmy-2026-12-16_19-15-45.png', 'jimmy-clipboard')

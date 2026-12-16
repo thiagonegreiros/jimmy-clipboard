@@ -52,12 +52,13 @@ export const presentCapture = () => invoke<void>("present_capture");
 
 /**
  * Entrega o recorte final. action "copy": clipboard + histórico; "save": grava em
- * ~/Pictures/Screenshots e devolve o caminho. "cancel": png vazio. Sempre esconde a janela
+ * ~/Pictures/Screenshots e devolve o caminho; "save_path": grava como "save" e põe o caminho
+ * absoluto do arquivo no clipboard (texto). "cancel": png vazio. Sempre esconde a janela
  * e apaga o PNG temporário.
  */
 export const finishCapture = (
   png: Uint8Array,
-  action: "copy" | "save" | "cancel",
+  action: "copy" | "save" | "save_path" | "cancel",
 ) =>
   invoke<string | null>("finish_capture", png, { headers: { action } });
 

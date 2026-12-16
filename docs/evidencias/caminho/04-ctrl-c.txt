@@ -1,0 +1,5 @@
+# 04-ctrl-c: regressão, Ctrl+C sem Shift
+mimetypes: (true, '"[\\"image/png\\"]"')
+Screenshots antes 2, depois 2
+último item: ('image', 'jimmy-clipboard')
+janelas: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",true,false,450,266,700,400,false]]"')

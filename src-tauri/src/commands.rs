@@ -105,7 +105,26 @@ pub fn present_capture(app: AppHandle) -> Result<()> {
     windows::present_capture(&app).map_err(err)
 }
 
-/// Corpo: PNG cru. Header `action`: copy | save | cancel. Devolve o caminho salvo em "save".
+/// Grava em <Imagens>/Screenshots/jimmy-<data local>.png sem sobrescrever; devolve o caminho absoluto.
+fn save_screenshot(app: &AppHandle, png: &[u8]) -> Result<String> {
+    let dir = app.path().picture_dir().map_err(err)?.join("Screenshots");
+    fs::create_dir_all(&dir).map_err(err)?;
+    let stamp = glib::DateTime::now_local()
+        .and_then(|d| d.format("%Y-%m-%d_%H-%M-%S"))
+        .map_err(err)?;
+    let mut path = dir.join(format!("jimmy-{stamp}.png"));
+    let mut n = 1;
+    while path.exists() {
+        path = dir.join(format!("jimmy-{stamp}-{n}.png"));
+        n += 1;
+    }
+    fs::write(&path, png).map_err(err)?;
+    let path = path.canonicalize().map_err(err)?;
+    Ok(path.to_string_lossy().into_owned())
+}
+
+/// Corpo: PNG cru. Header `action`: copy | save | save_path | cancel. Devolve o caminho salvo
+/// em "save" e "save_path".
 #[tauri::command]
 pub async fn finish_capture(
     app: AppHandle,
@@ -139,20 +158,16 @@ pub async fn finish_capture(
                 .map_err(|e| format!("extensão do GNOME não respondeu: {e}"))?;
             None
         }
-        "save" => {
-            let dir = app.path().picture_dir().map_err(err)?.join("Screenshots");
-            fs::create_dir_all(&dir).map_err(err)?;
-            let stamp = glib::DateTime::now_local()
-                .and_then(|d| d.format("%Y-%m-%d_%H-%M-%S"))
-                .map_err(err)?;
-            let mut path = dir.join(format!("jimmy-{stamp}.png"));
-            let mut n = 1;
-            while path.exists() {
-                path = dir.join(format!("jimmy-{stamp}-{n}.png"));
-                n += 1;
-            }
-            fs::write(&path, &png).map_err(err)?;
-            Some(path.to_string_lossy().into_owned())
+        "save" => Some(save_screenshot(&app, &png)?),
+        "save_path" => {
+            let path = save_screenshot(&app, &png)?;
+            dbus::shell(&state.conn)
+                .await
+                .map_err(err)?
+                .set_text(&path)
+                .await
+                .map_err(|e| format!("salvo em {path}, mas a extensão do GNOME não respondeu: {e}"))?;
+            Some(path)
         }
         "cancel" => None,
         _ => return Err(format!("ação desconhecida: {action}")),

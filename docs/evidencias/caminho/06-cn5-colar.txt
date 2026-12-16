@@ -1,0 +1,4 @@
+# CN5: Ctrl+V no app de teste
+colado:   [/home/negreiros/.cache/jimmy-prova/Imagens/Screenshots/jimmy-2026-12-16_19-15-45.png]
+esperado: [/home/negreiros/.cache/jimmy-prova/Imagens/Screenshots/jimmy-2026-12-16_19-15-45.png]
+igual? sim

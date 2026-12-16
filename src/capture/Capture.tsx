@@ -83,6 +83,7 @@ const TOOLS: { tool: Tool; key: string; label: string; icon: ReactNode }[] = [
 const ICON_UNDO = icon(<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" />);
 const ICON_COPY = icon(<><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></>);
 const ICON_SAVE = icon(<path d="M12 4v11M7 10l5 5 5-5M5 20h14" />);
+const ICON_SAVE_PATH = icon(<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" />);
 const ICON_CANCEL = icon(<path d="M6 6l12 12M18 6L6 18" />);
 
 export default function Capture() {
@@ -169,7 +170,7 @@ export default function Capture() {
     }
   };
 
-  const finish = async (action: "copy" | "save" | "cancel") => {
+  const finish = async (action: "copy" | "save" | "save_path" | "cancel") => {
     const e = ed.current;
     if (e.busy || !e.img) return;
     if (action !== "cancel" && (e.phase !== "edit" || !e.sel)) return;
@@ -182,7 +183,11 @@ export default function Capture() {
       if (ed.current === e) reset();
     } catch (err) {
       e.busy = false;
-      const what = action === "copy" ? "copiar" : action === "save" ? "salvar" : "cancelar";
+      const what =
+        action === "copy" ? "copiar"
+        : action === "save" ? "salvar"
+        : action === "save_path" ? "salvar e copiar o caminho"
+        : "cancelar";
       e.error = `Não foi possível ${what}: ${errorText(err)}`;
       refresh();
     }
@@ -267,7 +272,10 @@ export default function Capture() {
         return;
       }
       if (e.phase !== "edit") return;
-      if (ev.key === "Enter" || (ctrl && key === "c")) {
+      if (ctrl && ev.shiftKey && key === "c") {
+        ev.preventDefault();
+        void finish("save_path");
+      } else if (ev.key === "Enter" || (ctrl && key === "c")) {
         ev.preventDefault();
         void finish("copy");
       } else if (ctrl && key === "s") {
@@ -498,6 +506,9 @@ export default function Capture() {
               disabled={e.busy} onClick={() => void finish("copy")}>{ICON_COPY}</button>
             <button type="button" className="jc-cap-btn" aria-label="Salvar" title="Salvar (Ctrl+S)"
               disabled={e.busy} onClick={() => void finish("save")}>{ICON_SAVE}</button>
+            <button type="button" className="jc-cap-btn" aria-label="Salvar e copiar o caminho"
+              title="Salvar e copiar o caminho (Ctrl+Shift+C)"
+              disabled={e.busy} onClick={() => void finish("save_path")}>{ICON_SAVE_PATH}</button>
             <button type="button" className="jc-cap-btn" aria-label="Cancelar" title="Cancelar (Esc)"
               disabled={e.busy} onClick={() => void finish("cancel")}>{ICON_CANCEL}</button>
           </div>

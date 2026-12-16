@@ -42,3 +42,8 @@
 - **C2** (lead): builder do zbus com `allow_name_replacements(false)` e `replace_existing_names(false)`; o padrão do zbus 5.19 é `AllowReplacement | ReplaceExisting | DoNotQueue`, que deixava a segunda instância tomar o nome. Task `exit_on_name_lost` encerra o app no `NameLost`. Sem teste unitário: exige barramento e display; fica para a /provar (CN9).
 - Checks finais: `pnpm build` ok, `cargo test` 9 passed, clippy 0 avisos, `pnpm tauri build --no-bundle` ok.
 - Prova das correções: `docs/evidencias/correcoes/roteiro.md`. APROVADOS 4 · REPROVADOS 0 · NÃO EXECUTADOS 2 (CF3 sem caminho de usuário; CF4 é gate).
+
+## Salvar e copiar o caminho (sem plano escrito, 2026-12-16)
+- `finish_capture` ganhou `save_path` (salva e põe o caminho absoluto no clipboard); botão de corrente e `Ctrl+Shift+C` no editor.
+- Checks: `pnpm build` ok, `cargo test` 9 passed, clippy 0 avisos, release ok.
+- Prova: `docs/evidencias/caminho/roteiro.md`. APROVADOS 6 · REPROVADOS 0 · NÃO EXECUTADOS 0.

@@ -3,7 +3,7 @@
 Histórico do clipboard e print com anotação para o GNOME no Wayland.
 
 - **`Super+V`** abre o histórico do que você copiou (texto e imagem), no estilo do Win+V do Windows. Dá para buscar, fixar, remover e colar direto no app em que você estava.
-- **`Shift+Super+S`** congela a tela para você selecionar uma área. Na área selecionada dá para desenhar retângulo, seta, caneta, marca-texto, texto e pixelizar. Depois, copie o resultado (`Enter`) ou salve em `~/Pictures/Screenshots` (`Ctrl+S`).
+- **`Shift+Super+S`** congela a tela para você selecionar uma área. Na área selecionada dá para desenhar retângulo, seta, caneta, marca-texto, texto e pixelizar. Depois, copie o resultado (`Enter`), salve em `~/Pictures/Screenshots` (`Ctrl+S`) ou salve e copie o caminho completo do arquivo (`Ctrl+Shift+C`).
 
 Tudo fica na máquina, em `~/.local/share/jimmy-clipboard` (SQLite e PNGs). O histórico guarda até 300 itens não fixados e ignora o que gerenciadores de senha marcam como segredo.
 
