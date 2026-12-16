@@ -1,0 +1,11 @@
+# CN3: copiar 'ola mundo' de novo e a mesma imagem de novo
+used_at do item 1 antes: (1797457491627,)
+(1, 'text', 'ola mundo', 1797457505274)
+(2, 'image', None, 1797457507708)
+## contagem
+(2,)
+## arquivos de imagem
+1
+## ordem da lista (pinned desc, used_at desc)
+(2,)
+(1,)

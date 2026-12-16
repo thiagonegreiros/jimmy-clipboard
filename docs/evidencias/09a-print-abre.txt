@@ -1,0 +1,8 @@
+# CN6a: Shift+Super+S
+## janelas
+(true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:capture\\",\\"jimmy-clipboard\\",true,true,0,0,1600,900,true]]"')
+## print temporário
+total 876
+drwx------  2 negreiros negreiros     60 Dec 16 18:48 .
+drwx------ 12 negreiros negreiros    280 Dec 16 18:48 ..
+-rw-------  1 negreiros negreiros 894146 Dec 16 18:48 capture-1797457708029.png

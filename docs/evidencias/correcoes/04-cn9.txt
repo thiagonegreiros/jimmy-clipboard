@@ -1,0 +1,8 @@
+# CN9
+dono antes: PID 3062701
+processos antes: 3062701 
+jimmy-clipboard já está rodando
+código de saída da segunda: 0
+dono depois: PID 3062701
+processos depois: 3062701 
+Super+V depois: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:history\\",\\"jimmy-clipboard\\",true,true,400,340,420,560,false]]"')

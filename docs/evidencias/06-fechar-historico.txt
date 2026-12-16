@@ -1,0 +1,8 @@
+# CN-fechar (novo, CA6): 1 = janela de histórico visível, 0 = escondida
+Super+V abre: 1
+Super+V de novo fecha: 0
+abre: 1
+Esc fecha: 0
+abre: 1
+clique no app de teste (perde foco) fecha: 0
+app de teste continua com: [ola mundo]

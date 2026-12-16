@@ -1,0 +1,7 @@
+# CN-senha (novo, CA4): F6 copia 'senha-super-secreta' com x-kde-passwordManagerHint
+## mimetypes
+(true, '"[\\"x-kde-passwordManagerHint\\",\\"text/plain;charset=utf-8\\"]"')
+## items (não deve ter a senha)
+(1, 'text', 'ola mundo')
+(2, 'image', None)
+(0,)

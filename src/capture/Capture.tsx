@@ -309,6 +309,9 @@ export default function Capture() {
       else drag = { kind: "newsel", start: p, prev: sel, prevPhase: e.phase };
     } else if (pointInRect(p, sel)) {
       if (e.tool === "text") {
+        // Sem isto o mousedown devolve o foco ao canvas, o campo perde o foco na hora e o
+        // onBlur descarta o texto vazio.
+        ev.preventDefault();
         const size = TEXT[e.level];
         e.text = { x: p.x, y: p.y - lineHeight(size) / 2, size, color: e.color, value: "" };
         refresh();

@@ -26,6 +26,24 @@ fn data_dir() -> PathBuf {
     glib::user_data_dir().join("jimmy-clipboard")
 }
 
+/// Sem o nome D-Bus o app não recebe mais nada da extensão: sai em vez de ficar órfão.
+async fn exit_on_name_lost(app: tauri::AppHandle, conn: zbus::Connection) {
+    use zbus::export::futures_core::Stream;
+    let lost = async {
+        let proxy = zbus::fdo::DBusProxy::new(&conn).await?;
+        let mut stream = proxy.receive_name_lost_with_args(&[(0, dbus::NAME)]).await?;
+        std::future::poll_fn(|cx| std::pin::Pin::new(&mut stream).poll_next(cx)).await;
+        zbus::Result::Ok(())
+    };
+    match lost.await {
+        Ok(()) => {
+            eprintln!("jimmy-clipboard perdeu o nome D-Bus; saindo");
+            app.exit(0);
+        }
+        Err(e) => eprintln!("jimmy-clipboard: não deu para observar NameLost: {e}"),
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -34,9 +52,13 @@ pub fn run() {
             let handle = app.handle().clone();
             // Objeto registrado antes de pedir o nome: chamadas que ativaram o app não se perdem.
             let conn = tauri::async_runtime::block_on(async {
+                // Sem substituição nos dois sentidos: a segunda instância recebe NameTaken
+                // (o padrão do zbus deixa uma tomar o nome da outra).
                 zbus::connection::Builder::session()?
                     .serve_at(dbus::PATH, dbus::Service { app: handle })?
                     .name(dbus::NAME)?
+                    .allow_name_replacements(false)
+                    .replace_existing_names(false)
                     .build()
                     .await
             });
@@ -48,6 +70,7 @@ pub fn run() {
                 }
                 Err(e) => return Err(e.into()),
             };
+            tauri::async_runtime::spawn(exit_on_name_lost(app.handle().clone(), conn.clone()));
             app.manage(AppState {
                 db: Mutex::new(db),
                 capture: Mutex::new(None),

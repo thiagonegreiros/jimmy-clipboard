@@ -1,0 +1,8 @@
+# CN6: Enter copiou o recorte (seta, retângulo amarelo, pixelizar; o texto não entrou, ver 09e)
+## item no histórico
+(308, 'image', 'jimmy-clipboard', '9123929dcce8a517e21e329c63080f8c535dd9ab35bd92cbebf9a6f8d3a591cd.png')
+docs/evidencias/09f-recorte-copiado.png: PNG image data, 600 x 350, 8-bit/color RGBA, non-interlaced
+## mimetypes do clipboard logo depois
+(true, "[\"image/png\"]")  (lido em 18:48, antes das tentativas do texto)
+## temporário apagado
+0

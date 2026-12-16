@@ -1,0 +1,6 @@
+# CN-cancelar (novo, CA10): Esc com seleção feita
+temporário durante: capture-1797457831157.png
+temporário depois: 0 arquivo(s)
+janelas: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",true,false,450,266,700,400,false]]"')
+itens antes (301,), depois (301,)
+Screenshots: 1 arquivo(s)

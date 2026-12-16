@@ -1,0 +1,5 @@
+# CN8: ToggleHistory por gdbus com a extensão desligada
+(true,)
+nome .Shell no barramento: (false,)
+()
+janelas: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:history\\",\\"jimmy-clipboard\\",true,false,590,186,420,560,false]]"')

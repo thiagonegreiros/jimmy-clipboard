@@ -1,0 +1,11 @@
+# CN-caminho (novo, CA11): OpenCapture fora de $XDG_RUNTIME_DIR/jimmy-clipboard
+-> /etc/passwd
+Erro: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: caminho de captura inválido
+(According to introspection data, you need to pass 's')
+-> /tmp/claude-1000/s/695104279765/scratchpad/jt/run/jimmy-clipboard/../bus
+Erro: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: caminho de captura inválido
+(According to introspection data, you need to pass 's')
+-> /tmp/claude-1000/s/695104279765/scratchpad/jt/run/jimmy-clipboard/capture-404.png
+Erro: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: caminho de captura inválido
+(According to introspection data, you need to pass 's')
+janelas: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",true,false,450,266,700,400,false]]"')

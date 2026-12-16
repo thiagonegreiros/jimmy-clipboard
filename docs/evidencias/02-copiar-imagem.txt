@@ -1,0 +1,8 @@
+# CN2: F5 no app de teste copia uma textura 64x48 (GTK oferece image/png etc.)
+## mimetypes
+(true, '"[\\"text/ico\\",\\"image/icon\\",\\"image/ico\\",\\"application/ico\\",\\"image/vnd.microsoft.icon\\",\\"image/x-win-bitmap\\",\\"image/x-ico\\",\\"image/x-icon\\",\\"image/x-MS-bmp\\",\\"image/x-bmp\\",\\"image/bmp\\",\\"image/avif\\",\\"audio/x-riff\\",\\"image/webp\\",\\"image/jxl\\",\\"image/jpeg\\",\\"image/tiff\\",\\"image/png\\"]"')
+## items
+(1, 'text', 'ola mundo', None, 'io.test.Alvo')
+(2, 'image', None, 'abfc7999336ef15e8573700628622182092abd21cc0a510672c6ee7867cb16a5.png', 'io.test.Alvo')
+## arquivos em images/
+/tmp/claude-1000/s/695104279765/scratchpad/jt/data/jimmy-clipboard/images/abfc7999336ef15e8573700628622182092abd21cc0a510672c6ee7867cb16a5.png: PNG image data, 64 x 48, 8-bit/color RGB, non-interlaced

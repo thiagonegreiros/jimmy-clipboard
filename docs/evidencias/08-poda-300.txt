@@ -1,0 +1,14 @@
+# CN4 (CA5): 305 cópias 'rajada 0..304' no app de teste, com 'ola mundo' fixado e uma imagem antiga
+## total, não fixados, fixados
+(301, 300, 1)
+## fixado continua
+(1, 'ola mundo')
+## imagem antiga (id 2) saiu?
+(0,)
+arquivos de imagem: 0
+## mais antigo e mais novo que ficaram
+('rajada 10', 1797457690175)
+('rajada 5',)
+('rajada 304',)
+## rajadas presentes
+(300,)

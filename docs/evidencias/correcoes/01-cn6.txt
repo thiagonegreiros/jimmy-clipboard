@@ -1,0 +1,8 @@
+# CN6: depois de confirmar o texto, a captura continua aberta?
+(true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:capture\\",\\"jimmy-clipboard\\",true,true,0,0,1600,900,true]]"')
+## depois do Enter (copiar)
+itens do jimmy-clipboard: antes 0, depois 1
+/home/negreiros/repos/person/jimmy-clipboard/docs/evidencias/correcoes/01d-recorte-copiado.png: PNG image data, 600 x 350, 8-bit/color RGBA, non-interlaced
+mimetypes: (true, '"[\\"image/png\\"]"')
+janelas: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",true,false,450,266,700,400,false]]"')
+temporários: 0

@@ -1,0 +1,13 @@
+# CN9 tentativa 2: segunda instância em segundo plano (PID 3053796), 4 s depois
+viva? sim
+## dono e fila do nome
+(':1.402',)
+([':1.402'],)
+## pid de cada dono
+:1.402 -> (uint32 3053796,)
+## saída da segunda instância
+## depois de encerrar a segunda
+primeira (3044491) viva? sim
+dono do nome: (false,)
+Super+V depois disso: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:history\\",\\"jimmy-clipboard\\",true,true,600,340,420,560,false]]"')
+processos: 3044491 /home/negreiros/repos/person/jimmy-clipboard/src-tauri/target/release/jimmy-clipboard 3053462 /home/negreiros/repos/person/jimmy-clipboard/src-tauri/target/release/jimmy-clipboard 3054233 /home/negreiros/repos/person/jimmy-clipboard/src-tauri/target/release/jimmy-clipboard 

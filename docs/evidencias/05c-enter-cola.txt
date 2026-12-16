@@ -1,0 +1,11 @@
+# CN5c: Enter no item filtrado 'ola mundo'
+## conteúdo do app de teste depois do Enter
+[ola mundo]
+## janelas
+(true, '"[[\\"alvo\\",\\"io.test.Alvo\\",true,false,450,266,700,400,false]]"')
+## mimetypes
+(true, '"[\\"text/plain;charset=utf-8\\"]"')
+## ordem
+(1, 'ola mundo', 1797457546232)
+(3, 'linha um', 1797457530506)
+(2, None, 1797457507708)

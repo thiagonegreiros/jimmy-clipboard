@@ -1,0 +1,13 @@
+# CN-teclado (novo, CA7)
+## Down + Shift+Enter (só copia o 2º item, 'linha um'):
+janela visível: 0
+app de teste: [ola mundo]
+clipboard: (true, '"linha um"')
+## Down + Ctrl+P (fixa o 2º da lista):
+(1, 'ola mundo', 1)
+(3, 'linha um', 0)
+(2, None, 0)
+## Down + Delete com busca vazia (remove o item selecionado):
+(1, 'text', 'ola mundo', 1)
+(2, 'image', None, 0)
+arquivos de imagem: 1

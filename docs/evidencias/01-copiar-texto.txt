@@ -1,0 +1,7 @@
+# CN1: Ctrl+A, Ctrl+C no app de teste (wm_class io.test.Alvo) com 'ola mundo'
+## mimetypes do clipboard
+(true, '"[\\"text/plain\\",\\"text/plain;charset=utf-8\\"]"')
+## processo do app (subiu por ativação D-Bus?)
+3044491 /home/negreiros/repos/person/jimmy-clipboard/src-tauri/target/release/jimmy-clipboard
+## items
+(1, 'text', 'ola mundo', None, 'io.test.Alvo', 0, 1797457465101, 1797457465101)

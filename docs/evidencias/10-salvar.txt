@@ -1,0 +1,12 @@
+# CN7: Ctrl+S com seleção 300x200 e um retângulo
+total 48
+drwxrwxr-x 2 negreiros negreiros    60 Dec 16 18:50 .
+drwxrwxr-x 3 negreiros negreiros    60 Dec 16 18:50 ..
+-rw-rw-r-- 1 negreiros negreiros 46179 Dec 16 18:50 jimmy-2026-12-16_18-50-28.png
+/tmp/claude-1000/s/695104279765/scratchpad/jt/Pictures/Screenshots/jimmy-2026-12-16_18-50-28.png: PNG image data, 300 x 200, 8-bit/color RGBA, non-interlaced
+## janela
+(true, '"[[\\"alvo\\",\\"io.test.Alvo\\",true,false,450,266,700,400,false]]"')
+## temporário
+0
+## salvar não entra no histórico:
+(1,)

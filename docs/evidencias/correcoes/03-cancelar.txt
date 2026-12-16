@@ -1,0 +1,7 @@
+# Cancelar
+temporário durante: capture-1797458368091.png
+depois do 1º Esc (campo aberto): (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:capture\\",\\"jimmy-clipboard\\",true,true,0,0,1600,900,true]]"')
+depois do 2º Esc: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",true,false,450,266,700,400,false]]"')
+temporários: 0
+itens antes 2, depois 2
+Screenshots: 1

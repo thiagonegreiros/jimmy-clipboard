@@ -29,3 +29,16 @@
 ## Fora / pendente
 - Nada rodou em tela: extensão não instalada, app não iniciado. Cenários de teste do plano não foram executados.
 - Geometria do editor (`src/capture/geometry.ts`) sem teste: o projeto não tem runner JS.
+
+## Prova (/provar, 2026-12-16)
+- Sessão GNOME 50 headless isolada, commit `0abdbe0`. Roteiro em `docs/evidencias/roteiro.md`.
+- APROVADOS 13 · REPROVADOS 2 · NÃO EXECUTADOS 1 (CA13, gate da /executar).
+- Reprovado CN6/CA9: a ferramenta Texto do editor não abre o campo (o foco volta ao canvas no pointerdown).
+- Reprovado CN9/CA12: a segunda instância toma o nome D-Bus da primeira em vez de sair; a primeira fica órfã.
+
+## Correções (plano-correcoes.md, /executar)
+- Baseline em `0abdbe0`: `pnpm build` ok, `cargo test` 9 passed, clippy 0 avisos.
+- **C1** (lead): `preventDefault()` no pointerdown que abre o campo de texto (`src/capture/Capture.tsx`).
+- **C2** (lead): builder do zbus com `allow_name_replacements(false)` e `replace_existing_names(false)`; o padrão do zbus 5.19 é `AllowReplacement | ReplaceExisting | DoNotQueue`, que deixava a segunda instância tomar o nome. Task `exit_on_name_lost` encerra o app no `NameLost`. Sem teste unitário: exige barramento e display; fica para a /provar (CN9).
+- Checks finais: `pnpm build` ok, `cargo test` 9 passed, clippy 0 avisos, `pnpm tauri build --no-bundle` ok.
+- Prova das correções: `docs/evidencias/correcoes/roteiro.md`. APROVADOS 4 · REPROVADOS 0 · NÃO EXECUTADOS 2 (CF3 sem caminho de usuário; CF4 é gate).

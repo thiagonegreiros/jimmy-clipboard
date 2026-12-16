@@ -1,0 +1,4 @@
+# CN9: rodar o binário de novo com o app já rodando
+em execução: 3044491 /home/negreiros/repos/person/jimmy-clipboard/src-tauri/target/release/jimmy-clipboard
+código de saída: 124
+processos depois: 1
