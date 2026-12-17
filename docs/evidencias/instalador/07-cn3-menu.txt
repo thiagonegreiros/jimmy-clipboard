@@ -1,0 +1,8 @@
+# 07-cn3-menu
+comando: <scratch>/sess/home/Applications/jimmy-clipboard.AppImage
+antes: histórico escondido, processos [3597332 3597337 ]
+saída: jimmy-clipboard já está rodando; abri o histórico nele
+código: 0
+depois (1,5 s): histórico visível; depois do print: visível; processos [3597332 3597337 ]
+# já aberto, mesmo comando de novo (toggle):
+antes visível; saída: jimmy-clipboard já está rodando; abri o histórico nele; depois escondido

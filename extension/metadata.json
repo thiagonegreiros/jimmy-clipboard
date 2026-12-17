@@ -4,6 +4,6 @@
   "description": "Histórico do clipboard e print com edição para o app jimmy-clipboard.",
   "shell-version": ["50"],
   "settings-schema": "org.gnome.shell.extensions.jimmy-clipboard",
-  "url": "https://github.com/thiagonegreiros/jimmy-clipboard",
+  "url": "https://github.com/thiagonegreiros/jimmy-linux-tools",
   "version": 1
 }

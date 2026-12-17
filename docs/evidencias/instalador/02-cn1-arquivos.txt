@@ -1,0 +1,38 @@
+# CN1: depois de Instalar (HOME=/tmp/claude-1000/s/695104279765/scratchpad/sess/home)
+total 87224
+-rwxr-xr-x 1 negreiros negreiros 89315832 Dec 17 08:44 jimmy-clipboard.AppImage
+dac9f03234cd0cb2353324725a3e8343fa908c6c938a310b9a1badbab6a9ef7e  /tmp/claude-1000/s/695104279765/scratchpad/sess/home/Applications/jimmy-clipboard.AppImage
+dac9f03234cd0cb2353324725a3e8343fa908c6c938a310b9a1badbab6a9ef7e  /tmp/claude-1000/s/695104279765/scratchpad/sess/home/Downloads/jimmy-clipboard_0.1.0_amd64.AppImage
+--- extensão
+~/.local/share/gnome-shell/extensions/jimmy-clipboard@thiagonegreiros.github.io/extension.js
+~/.local/share/gnome-shell/extensions/jimmy-clipboard@thiagonegreiros.github.io/metadata.json
+~/.local/share/gnome-shell/extensions/jimmy-clipboard@thiagonegreiros.github.io/schemas/gschemas.compiled
+~/.local/share/gnome-shell/extensions/jimmy-clipboard@thiagonegreiros.github.io/schemas/org.gnome.shell.extensions.jimmy-clipboard.gschema.xml
+--- service
+[D-BUS Service]
+Name=io.github.thiagonegreiros.JimmyClipboard
+Exec=/tmp/claude-1000/s/695104279765/scratchpad/sess/home/Applications/jimmy-clipboard.AppImage
+--- desktop
+[Desktop Entry]
+Type=Application
+Name=Jimmy Clipboard
+Comment=Histórico do clipboard e print com anotação
+Exec="/tmp/claude-1000/s/695104279765/scratchpad/sess/home/Applications/jimmy-clipboard.AppImage"
+Icon=jimmy-clipboard
+Terminal=false
+Categories=Utility;
+StartupNotify=false
+--- ícone
+~/.local/share/icons/hicolor/128x128/apps/jimmy-clipboard.png
+--- gsettings
+enabled-extensions: ['jimmy-test-helper@local', 'jimmy-clipboard@thiagonegreiros.github.io']
+toggle-message-tray: ['<Super>m']
+--- install.json
+{
+  "version": "0.1.0",
+  "previousMessageTray": [
+    "<Super>v",
+    "<Super>m"
+  ]
+}
+--- processos do app: 3583728 3583737 

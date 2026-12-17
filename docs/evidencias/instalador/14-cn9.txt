@@ -1,0 +1,7 @@
+# CN9: instalação antiga dos scripts, depois o AppImage
+antes: Exec=<scratch>/sess3/home/.local/bin/jimmy-clipboard
+toggle-message-tray antes: ['<Super>m']
+depois de Instalar: Exec=<scratch>/sess3/home/Applications/jimmy-clipboard.AppImage
+toggle-message-tray: ['<Super>m']
+install.json: {"version":"0.1.0","previousMessageTray":null}
+~/.local/bin/jimmy-clipboard: continua lá

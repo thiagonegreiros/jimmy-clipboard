@@ -24,3 +24,15 @@ pub fn present_capture(app: &AppHandle) -> tauri::Result<()> {
     w.show()?;
     w.set_focus()
 }
+
+/// Cria uma janela a partir da config (todas têm `create: false`: cada modo cria as suas).
+pub fn create(app: &AppHandle, label: &str) -> tauri::Result<WebviewWindow> {
+    let config = app
+        .config()
+        .app
+        .windows
+        .iter()
+        .find(|w| w.label == label)
+        .ok_or(tauri::Error::WindowNotFound)?;
+    tauri::WebviewWindowBuilder::from_config(app, config)?.build()
+}

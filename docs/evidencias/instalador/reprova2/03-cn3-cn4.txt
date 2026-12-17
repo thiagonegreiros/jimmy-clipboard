@@ -1,0 +1,3 @@
+# CN3 menu: antes histórico escondido, dono 3664873, processos 2 → saída "jimmy-clipboard já está rodando; abri o histórico nele", código 0; depois histórico visível, dono 3664873, processos 2, janelas de boas-vindas 0
+# CN4 outra cópia: antes histórico escondido, dono 3664873, processos 2 → saída "jimmy-clipboard já está rodando; abri o histórico nele", código 0; depois histórico visível, dono 3664873, processos 2, janelas de boas-vindas 0
+panics novos: 0

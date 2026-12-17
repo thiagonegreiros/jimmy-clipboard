@@ -179,3 +179,39 @@ pub async fn finish_capture(
     }
     Ok(saved)
 }
+
+// --- Instalador (modo boas-vindas) ---
+
+#[tauri::command]
+pub fn install_status() -> crate::install::Status {
+    use crate::install::{Gsettings, Paths, Session, status};
+    status(&Paths::from_env(), &Gsettings, &Session::detect())
+}
+
+#[tauri::command]
+pub async fn run_install() -> Result<crate::install::Report> {
+    use crate::install::{Gsettings, Paths, Session};
+    if let Some(reason) = Session::detect().unsupported_reason() {
+        return Err(reason);
+    }
+    let source = crate::appimage_path().ok_or("rode a partir do AppImage")?;
+    tauri::async_runtime::spawn_blocking(move || {
+        crate::install::install(&Paths::from_env(), &Gsettings, &source, &crate::stop_running)
+    })
+    .await
+    .map_err(err)
+}
+
+#[tauri::command]
+pub fn logout() -> Result<()> {
+    std::process::Command::new("gnome-session-quit")
+        .arg("--logout")
+        .spawn()
+        .map(|_| ())
+        .map_err(|e| format!("gnome-session-quit: {e}"))
+}
+
+#[tauri::command]
+pub fn quit_app(app: AppHandle) {
+    app.exit(0);
+}

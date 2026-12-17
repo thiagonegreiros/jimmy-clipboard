@@ -1,0 +1,11 @@
+# CN5: atualizar 0.1.0 → 0.1.1
+antigos: 3597332 3597337 
+app 0.1.1 aberto (boas-vindas) de ~/Downloads
+depois de Atualizar: install.json {"version":"0.1.1","previousMessageTray":["<Super>v","<Super>m"]}
+sha ~/Applications: 0cbb1220039839a3  sha 0.1.1: 0cbb1220039839a3  sha 0.1.0: dac9f03234cd0cb2
+processo 3597332 (0.1.0) vivo? não
+Super+V depois de fechar: processos [3604843
+3604848], panics novos 0
+  3604843 exe=/tmp/.mount_jimmy-lEjmkH/usr/bin/jimmy-clipboard
+  3604848 exe=/tmp/claude-1000/s/695104279765/scratchpad/sess/home/Applications/jimmy-clipboard.AppImage
+janelas: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:history\\",\\"jimmy-clipboard\\",true,true,1003,340,420,560,false]]"')

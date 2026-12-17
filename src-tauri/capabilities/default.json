@@ -1,7 +1,13 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Janelas do histórico e do editor de print",
-  "windows": ["history", "capture"],
-  "permissions": ["core:default"]
+  "description": "Janelas do histórico, do editor de print e de boas-vindas",
+  "windows": [
+    "history",
+    "capture",
+    "welcome"
+  ],
+  "permissions": [
+    "core:default"
+  ]
 }

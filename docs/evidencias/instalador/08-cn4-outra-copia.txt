@@ -1,0 +1,7 @@
+# 08-cn4-outra-copia
+comando: <scratch>/sess/home/outra-pasta/jimmy.AppImage
+antes: histórico escondido, processos [3597332 3597337 ]
+saída: jimmy-clipboard já está rodando; abri o histórico nele
+código: 0
+depois (1,5 s): histórico visível; depois do print: visível; processos [3597332 3597337 ]
+janelas depois do CN4: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:history\\",\\"jimmy-clipboard\\",true,true,1000,340,420,560,false]]"')

@@ -1,0 +1,12 @@
+# Ativação por atalho com o app parado
+Super+V como 1ª chamada: histórico visível, processos 2
+Shift+Super+S como 1ª chamada: janelas jimmy-clipboard:capture, processos 2
+panics novos: 0
+# CN3 menu: antes histórico escondido, dono 3638772 → saída "
+thread 'main' (3639137) panicked at /home/negreiros/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.13.1/src/app.rs:1573:11:
+Failed to setup app: error encountered during setup hook: name already taken on the bus
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace", código 134; depois histórico escondido, dono 3638772, processos 2, janelas de boas-vindas 0
+# CN4 outra cópia: antes histórico escondido, dono 3638772 → saída "
+thread 'main' (3639305) panicked at /home/negreiros/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.13.1/src/app.rs:1573:11:
+Failed to setup app: error encountered during setup hook: name already taken on the bus
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace", código 134; depois histórico escondido, dono 3638772, processos 2, janelas de boas-vindas 0

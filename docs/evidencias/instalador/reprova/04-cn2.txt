@@ -1,0 +1,15 @@
+# CN2: depois de sair e entrar (sessão reiniciada com a mesma home), download apagado
+Downloads: []
+extensões: (true, '"[[\\"jimmy-test-helper@local\\",1],[\\"jimmy-clipboard@thiagonegreiros.github.io\\",1]]"')
+processos do app: 3635404
+3635409
+  3635404 exe=/tmp/.mount_jimmy-nlDPnD/usr/bin/jimmy-clipboard
+    DBUS_STARTER_ADDRESS=unix:path=/tmp/dbus-IegpsCCnN5,guid=50e08f399420375c69e3afbf6b23cff3
+    APPIMAGE=/tmp/claude-1000/s/695104279765/scratchpad/sess4/home/Applications/jimmy-clipboard.AppImage
+  3635409 exe=/tmp/claude-1000/s/695104279765/scratchpad/sess4/home/Applications/jimmy-clipboard.AppImage
+    DBUS_STARTER_ADDRESS=unix:path=/tmp/dbus-IegpsCCnN5,guid=50e08f399420375c69e3afbf6b23cff3
+panics no shell.log: 0
+histórico:
+('text', 'primeira copia depois de entrar', 'io.test.Alvo')
+janelas com Super+V: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:history\\",\\"jimmy-clipboard\\",true,true,800,340,420,560,false]]"')
+janelas com Shift+Super+S: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:capture\\",\\"jimmy-clipboard\\",true,true,0,0,1600,900,true]]"')

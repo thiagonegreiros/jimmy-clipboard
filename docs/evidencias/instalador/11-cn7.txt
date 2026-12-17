@@ -1,0 +1,6 @@
+# CN7: XDG_CURRENT_DESKTOP=KDE
+--install, código 1:
+Sessão detectada: KDE (wayland), GNOME Shell 50.1. O Jimmy Clipboard é feito para GNOME 50 no Wayland.
+cópia instalada antes/depois: 0cbb1220039839a3 / 0cbb1220039839a3
+install.json: {"version":"0.1.1","previousMessageTray":["<Super>v","<Super>m"]}
+clique em Instalar desabilitado: cópia 0cbb1220039839a3, janelas (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"Jimmy Clipboard\\",\\"jimmy-clipboard\\",true,false,520,178,560,577,false]]"')

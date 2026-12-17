@@ -47,3 +47,37 @@
 - `finish_capture` ganhou `save_path` (salva e põe o caminho absoluto no clipboard); botão de corrente e `Ctrl+Shift+C` no editor.
 - Checks: `pnpm build` ok, `cargo test` 9 passed, clippy 0 avisos, release ok.
 - Prova: `docs/evidencias/caminho/roteiro.md`. APROVADOS 6 · REPROVADOS 0 · NÃO EXECUTADOS 0.
+
+## Instalador AppImage (plano-instalador.md, /executar)
+- Ponto de partida: `main` em `e31bb49`, igual a `origin/main`; só `docs/plano-instalador.md` novo.
+- Baseline: `pnpm build` ok; `cargo test` 9 passed; clippy 0 avisos; `pnpm tauri build --bundles appimage` (ainda sem o script) gera `jimmy-clipboard_0.1.0_amd64.AppImage` (85 MB), baixando AppRun, linuxdeploy e o plugin de AppImage do GitHub na primeira vez (o fato não verificado do plano, agora confirmado).
+- Ordem: contrato (`src/api.ts`) → U1 (lead) → U2 (lead) → U4 (lead); U3 (subagente) em paralelo, a partir do contrato.
+- **U1 núcleo** (lead): `src-tauri/src/install.rs` e `build.rs` (schema compilado no build, extensão e ícone embutidos). 12 testes novos (home temporária e GSettings falso): instalar cria tudo; reinstalar não duplica o UUID e mantém o atalho original; instalar a partir da própria cópia não copia por cima; desinstalar remove, devolve a bandeja e mantém o histórico; o `.service` dos scripts é mantido na desinstalação e sobrescrito na instalação, com aviso do binário antigo; passo que falha para a sequência; `needs_welcome`; `status`; sessão suportada.
+- **U2 modos** (lead): `lib.rs` com `--install`/`--uninstall`, modo boas-vindas (sem nome D-Bus), daemon e segunda instância (`ToggleHistory` na que está rodando). As três janelas passaram a ter `create: false`, e cada modo cria as suas (senão o modo boas-vindas subiria também o histórico e o editor). No daemon aberto pelo menu (AppImage sem `DBUS_STARTER_ADDRESS`), o histórico abre ao subir. `bundle.targets` = `["appimage"]`.
+- **U3 boas-vindas** (subagente): aceita, com 1 ajuste do lead: antes de **Atualizar**, o aviso de sair e entrar ficou condicional (CA6).
+- **U4 empacotamento** (lead): `scripts/build-appimage.sh` e a seção "Instalar pelo AppImage" no README.
+- Checks finais: `pnpm build` ok; `cargo test` 21 passed; clippy 0 avisos; `scripts/build-appimage.sh` gerou `jimmy-clipboard_0.1.0_amd64.AppImage` (86 MB) e imprimiu o `gh release create`.
+- Para a /provar: a sessão isolada do harness não define `XDG_CURRENT_DESKTOP` nem `XDG_SESSION_TYPE`; os cenários precisam exportar `ubuntu:GNOME` e `wayland`, além de `HOME` temporário (D13).
+
+## Prova do instalador (/provar, 2026-12-17)
+- Sessão isolada própria em `docs/evidencias/instalador/sessao.sh` (HOME temporário e XDG_DATA_HOME explícito: o dbus-daemon ignora `$HOME`). Roteiro em `docs/evidencias/instalador/roteiro.md`.
+- APROVADOS 9 (CN1, CN3–CN9 e CA10; CN8 sem o `install-app.sh`) · REPROVADOS 1 (CN2/CA3) · NÃO EXECUTADOS: CA11 (gate) e o `install-app.sh` (faz `pkill -x`).
+- Reprovado CN2/CA3: a primeira chamada D-Bus que ativa o app (o `AddText` da primeira cópia) chega antes do `app.manage(AppState)` em `run_daemon` (o nome é pedido antes do `manage`), e um handler entra em panic com `state() called before manage()`. A cópia se perde, e às vezes o processo fica ~30 s pendurado, dono do nome. Já existia em `e31bb49` (visto no binário antigo também).
+- Ressalvas: o menu com o histórico aberto fecha o histórico (toggle) e imprime "abri"; texto "Atualizar de X para Y" no lugar de "instalada X → nova Y"; `previousMessageTray: null` para quem veio dos scripts (o uninstall não devolve o Super+V); a tela de resultado rola e esconde o "Pronto".
+
+## Correção do CN2 (/executar, 2026-12-17)
+- Baseline: `cargo test` 21 passed; clippy 0 avisos.
+- **C-CN2** (lead): em `run_daemon` (`src-tauri/src/lib.rs`), a conexão sobe só com o objeto (`serve_at`, sem `.name()`), o `app.manage(AppState)` vem em seguida, e só então o nome é pedido com `request_name_with_flags(NAME, DoNotQueue)`. `Exists`/`InQueue` → `hand_over_to_running()`, como era o `NameTaken`. O `exit_on_name_lost` é ligado depois de ganhar o nome. Sem teste unitário: precisa de barramento e da ativação; fica para a /provar (CN2 e os cenários de ativação: CN3, CN4, CN5).
+- Checks: `pnpm build` ok; `cargo test` 21 passed; clippy 0 avisos; `scripts/build-appimage.sh` gerou o AppImage (sha256 `e090be40…`).
+
+## Nova prova da correção (/provar, 2026-12-17)
+- Roteiro em `docs/evidencias/instalador/reprova/roteiro.md`. APROVADOS: CN2 (6/6 ativações pela cópia), ativação por Super+V e Shift+Super+S, CN5 · REPROVADOS: CN3, CN4 (regressão).
+- Regressão: no zbus 5.19, `request_name_with_flags` com o nome ocupado devolve `Err(zbus::Error::NameTaken)` (`connection/mod.rs:704`), não `Ok(Exists)`. O `?` no `run_daemon` faz a segunda instância cair com "name already taken on the bus" (código 134), sem abrir o histórico na que está rodando. Falta tratar `Err(zbus::Error::NameTaken)` com `hand_over_to_running()`.
+
+## Correção da regressão do CN3/CN4 (/executar, 2026-12-17)
+- Baseline: `cargo test` 21 passed; clippy 0 avisos.
+- **C-CN3** (lead): no `run_daemon`, o resultado do `request_name_with_flags` é tratado sem `?`: `Err(zbus::Error::NameTaken)` (o que o zbus 5.19 devolve com o nome ocupado) e `Ok(Exists | InQueue)` → `hand_over_to_running()`; outro erro continua falhando o setup.
+- Checks: `pnpm build` ok; `cargo test` 21 passed; clippy 0 avisos; `scripts/build-appimage.sh` ok (sha256 `ad7dfb1f…`).
+
+## Nova prova depois do NameTaken (/provar, 2026-12-17)
+- Roteiro em `docs/evidencias/instalador/reprova2/roteiro.md`. APROVADOS 4 (CN2, CN3, CN4, CN5) · REPROVADOS 0. Somando a primeira prova, só ficam de fora o `install-app.sh` (por causa do `pkill -x`) e o CA11 (gate).

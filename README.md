@@ -22,7 +22,31 @@ O contrato D-Bus e as decisões estão em [`docs/plano-mvp.md`](docs/plano-mvp.m
 - Rust, Node 24 e pnpm
 - As bibliotecas de desenvolvimento do Tauri: `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libsoup-3.0-dev`
 
-## Instalação
+## Instalar pelo AppImage
+
+1. Baixe `jimmy-clipboard_<versão>_amd64.AppImage` na página de [Releases](https://github.com/thiagonegreiros/jimmy-linux-tools/releases).
+2. Dê dois cliques no arquivo (ou `chmod +x` e rode). A janela de boas-vindas mostra o que vai ser feito. Clique em **Instalar**:
+   - o app é copiado para `~/Applications/jimmy-clipboard.AppImage` (depois você pode apagar o arquivo baixado);
+   - a extensão do GNOME Shell e a ativação D-Bus são instaladas;
+   - "Jimmy Clipboard" aparece no menu de aplicativos e abre o histórico;
+   - o `Super+V` sai da bandeja de notificações (o `Super+M` continua abrindo a bandeja).
+3. Saia e entre de novo na sessão: o GNOME no Wayland só carrega a extensão nova assim.
+
+Para atualizar, rode o AppImage da versão nova: a janela oferece **Atualizar**.
+
+Pelo terminal, o mesmo vale com `./jimmy-clipboard_<versão>_amd64.AppImage --install`. Para desinstalar:
+
+```sh
+~/Applications/jimmy-clipboard.AppImage --uninstall
+```
+
+A desinstalação remove o app, a extensão, a ativação D-Bus e o atalho do menu, e devolve o `Super+V` à bandeja. O histórico fica em `~/.local/share/jimmy-clipboard` e os prints em `~/Imagens/Screenshots` não são tocados.
+
+O AppImage precisa da FUSE 2. Se ele não abrir, instale com `sudo apt install libfuse2t64`.
+
+Para gerar o AppImage: `./scripts/build-appimage.sh` (mostra o comando `gh release create` no fim, sem publicar).
+
+## Instalação a partir do código
 
 ```sh
 ./scripts/install-app.sh        # compila e registra a ativação D-Bus

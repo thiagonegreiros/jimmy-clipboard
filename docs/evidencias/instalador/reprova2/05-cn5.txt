@@ -1,0 +1,7 @@
+# CN5
+instância 0.1.0 antes: 3664873; viva depois? não
+install.json: {"version":"0.1.1","previousMessageTray":["<Super>v","<Super>m"]}
+sha ~/Applications f78fddcca9767552 / sha 0.1.1 f78fddcca9767552
+Super+V depois: histórico visível, processos 3670760 3670765 , panics novos 0
+/tmp/.mount_jimmy-cFIOeh/usr/bin/jimmy-clipboard
+<scratch>/sess5/home/Applications/jimmy-clipboard.AppImage

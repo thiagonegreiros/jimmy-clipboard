@@ -1,0 +1,34 @@
+# CN2: depois de sair e entrar (sessão reiniciada com a mesma home), download apagado
+Downloads: []
+extensões: (true, '"[[\\"jimmy-test-helper@local\\",1],[\\"jimmy-clipboard@thiagonegreiros.github.io\\",1]]"')
+processos do app: 
+panics no shell.log: 2
+histórico:
+janelas com Super+V: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:history\\",\\"jimmy-clipboard\\",true,true,800,340,420,560,false]]"')
+janelas com Shift+Super+S: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:capture\\",\\"jimmy-clipboard\\",true,true,0,0,1600,900,true]]"')
+
+# Repetição (app parado antes de cada cópia)
+165:dbus-daemon[3587796]: [session uid=1000 pid=3587796 pidfd=5] Activating service name='io.github.thiagonegreiros.JimmyClipboard' requested by ':1.0' (uid=1000 pid=3587808 comm="gnome-shell --headless --wayland --no-x11 --virtua" label="unconfined")
+168:thread 'tokio-rt-worker' (3589205) panicked at /home/negreiros/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.13.1/src/lib.rs:763:7:
+169:state() called before manage() for jimmy_clipboard_lib::AppState
+172:(gnome-shell:3587808): GNOME Shell-WARNING **: 08:45:34.423: jimmy-clipboard: AddText falhou: GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+173:dbus-daemon[3587796]: [session uid=1000 pid=3587796 pidfd=5] Activating service name='io.github.thiagonegreiros.JimmyClipboard' requested by ':1.0' (uid=1000 pid=3587808 comm="gnome-shell --headless --wayland --no-x11 --virtua" label="unconfined")
+832:dbus-daemon[3593933]: [session uid=1000 pid=3593933 pidfd=5] Activating service name='io.github.thiagonegreiros.JimmyClipboard' requested by ':1.0' (uid=1000 pid=3593950 comm="gnome-shell --headless --wayland --no-x11 --virtua" label="unconfined")
+835:thread 'tokio-rt-worker' (3595554) panicked at /home/negreiros/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.13.1/src/lib.rs:763:7:
+836:state() called before manage() for jimmy_clipboard_lib::AppState
+839:(gnome-shell:3593950): GNOME Shell-WARNING **: 08:47:31.919: jimmy-clipboard: AddText falhou: GDBus.Error:org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+840:dbus-daemon[3593933]: [session uid=1000 pid=3593933 pidfd=5] Activating service name='io.github.thiagonegreiros.JimmyClipboard' requested by ':1.0' (uid=1000 pid=3593950 comm="gnome-shell --headless --wayland --no-x11 --virtua" label="unconfined")
+844:dbus-daemon[3593933]: [session uid=1000 pid=3593933 pidfd=5] Activating service name='io.github.thiagonegreiros.JimmyClipboard' requested by ':1.0' (uid=1000 pid=3593950 comm="gnome-shell --headless --wayland --no-x11 --virtua" label="unconfined")
+847:thread 'tokio-rt-worker' (3596606) panicked at /home/negreiros/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/tauri-2.13.1/src/lib.rs:763:7:
+848:state() called before manage() for jimmy_clipboard_lib::AppState
+851:(gnome-shell:3593950): GNOME Shell-WARNING **: 08:48:17.758: jimmy-clipboard: AddText falhou: O tempo limite foi alcançado
+853:** (at-spi2-registryd:3594036): WARNING **: 08:48:23.933: Disabling unresponsive app with pid 3596530
+855:(gnome-shell:3593950): GNOME Shell-WARNING **: 08:48:26.497: jimmy-clipboard: AddText falhou: O tempo limite foi alcançado
+856:dbus-daemon[3593933]: [session uid=1000 pid=3593933 pidfd=5] Activating service name='io.github.thiagonegreiros.JimmyClipboard' requested by ':1.0' (uid=1000 pid=3593950 comm="gnome-shell --headless --wayland --no-x11 --virtua" label="unconfined")
+processo atual: 3597332
+3597337
+  3597332 exe=/tmp/.mount_jimmy-OiAcCd/usr/bin/jimmy-clipboard
+    APPIMAGE=/tmp/claude-1000/s/695104279765/scratchpad/sess/home/Applications/jimmy-clipboard.AppImage
+  3597337 exe=/tmp/claude-1000/s/695104279765/scratchpad/sess/home/Applications/jimmy-clipboard.AppImage
+histórico depois de copiar com o app de pé:
+('com o app de pe', 'io.test.Alvo')

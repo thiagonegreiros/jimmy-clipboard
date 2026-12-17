@@ -1,0 +1,7 @@
+# CN2 repetido: app parado antes de cada cópia (a cópia é quem ativa o app)
+rep 1: processos antes 0, depois 2; panics novos 0; no histórico: 1
+rep 2: processos antes 0, depois 2; panics novos 0; no histórico: 1
+rep 3: processos antes 0, depois 2; panics novos 0; no histórico: 1
+rep 4: processos antes 0, depois 2; panics novos 0; no histórico: 1
+rep 5: processos antes 0, depois 2; panics novos 0; no histórico: 1
+AddText com falha no shell.log: 0

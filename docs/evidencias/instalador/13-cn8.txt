@@ -1,0 +1,26 @@
+# CN8: binário de release fora de AppImage, home sem instalação (install.json: ausente)
+processo 3609695 vivo? sim; APPIMAGE no ambiente? 0
+janelas ao subir: (true, '"[]"')
+dono do nome D-Bus: (uint32 3609695,)
+## scripts/install-extension.sh (HOME=<T>/home, barramento isolado)
+Extensão copiada para <scratch>/sess2/home/.local/share/gnome-shell/extensions/jimmy-clipboard@thiagonegreiros.github.io
+Super+V não abre mais a bandeja de notificações (agora: ['<Super>m']).
+Para desfazer: gsettings set org.gnome.shell.keybindings toggle-message-tray "['<Super>v', '<Super>m']"
+O GNOME no Wayland só enxerga extensão nova depois de sair e entrar na sessão.
+Depois de entrar de novo, rode: gnome-extensions enable jimmy-clipboard@thiagonegreiros.github.io
+código: 0
+extensão: gschemas.compiled
+org.gnome.shell.extensions.jimmy-clipboard.gschema.xml
+toggle-message-tray: ['<Super>m']
+extensões no shell: (true, '"[[\\"jimmy-test-helper@local\\",1]]"')
+## com a extensão ativa: copiar e Super+V no binário de release
+histórico: 
+janelas: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",true,false,450,266,700,400,false]]"')
+processo ainda é o 3609695? (uint32 3609695,)
+## sessão reiniciada (sair e entrar); $ gnome-extensions enable jimmy-clipboard@thiagonegreiros.github.io
+código: 0
+extensões no shell: (true, '"[[\\"jimmy-test-helper@local\\",1],[\\"jimmy-clipboard@thiagonegreiros.github.io\\",1]]"')
+binário de release subiu: pid 3611955, janelas (true, '"[]"')
+histórico: ('cn8 release', 'io.test.Alvo') 
+janelas: (true, '"[[\\"alvo\\",\\"io.test.Alvo\\",false,false,450,266,700,400,false],[\\"jimmy-clipboard:history\\",\\"jimmy-clipboard\\",true,true,800,340,420,560,false]]"')
+dono do nome: (uint32 3611955,)

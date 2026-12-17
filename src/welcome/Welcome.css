@@ -1,0 +1,246 @@
+/* Escopo: só a janela "welcome". Nada aqui afeta o histórico nem a captura. */
+html:has(body[data-window="welcome"]),
+body[data-window="welcome"] {
+  margin: 0;
+  height: 100%;
+  background: #1e1e1e;
+}
+
+body[data-window="welcome"] #root {
+  min-height: 100%;
+}
+
+.jw-root {
+  --jw-bg: #1e1e1e;
+  --jw-surface: #2a2a2a;
+  --jw-border: rgba(255, 255, 255, 0.08);
+  --jw-fg: #fff;
+  --jw-fg-dim: rgba(255, 255, 255, 0.7);
+  --jw-fg-faint: rgba(255, 255, 255, 0.45);
+  --jw-accent: #3584e4;
+  --jw-success: #57e389;
+  --jw-danger: #e66161;
+
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 28px;
+  background: var(--jw-bg);
+  color: var(--jw-fg);
+  font-family: "Adwaita Sans", Cantarell, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  cursor: default;
+}
+
+.jw-root *,
+.jw-root *::before,
+.jw-root *::after {
+  box-sizing: border-box;
+}
+
+.jw-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.jw-subtitle,
+.jw-muted {
+  margin: 0;
+  color: var(--jw-fg-dim);
+}
+
+.jw-muted {
+  color: var(--jw-fg-faint);
+}
+
+.jw-text {
+  margin: 0;
+}
+
+.jw-fail {
+  color: #f0a0a0;
+  font-weight: 600;
+}
+
+.jw-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--jw-surface);
+}
+
+.jw-card-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.jw-plan {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.jw-plan li + li {
+  margin-top: 6px;
+}
+
+.jw-plan li::marker {
+  color: var(--jw-fg-faint);
+}
+
+.jw-note {
+  margin: 12px 0 0;
+  color: var(--jw-fg-dim);
+  font-size: 13px;
+}
+
+.jw-root code {
+  font-family: "Adwaita Mono", monospace;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.jw-notice {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(230, 97, 97, 0.14);
+  color: #f6c0c0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.jw-error {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(230, 97, 97, 0.12);
+  color: #f0a0a0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.jw-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jw-result .jw-note {
+  margin: 0;
+}
+
+.jw-steps {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--jw-surface);
+}
+
+.jw-step {
+  display: flex;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.jw-step-failed {
+  background: rgba(230, 97, 97, 0.12);
+}
+
+.jw-step-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--jw-success);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jw-step-failed .jw-step-icon {
+  stroke: var(--jw-danger);
+}
+
+.jw-step-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.jw-step-failed .jw-step-label {
+  color: #f0a0a0;
+  font-weight: 600;
+}
+
+.jw-step-detail {
+  color: var(--jw-fg-faint);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.jw-step-failed .jw-step-detail {
+  color: #f0a0a0;
+}
+
+.jw-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.jw-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.jw-button {
+  min-width: 96px;
+  height: 34px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--jw-fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jw-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.jw-button:focus-visible {
+  outline: 2px solid rgba(53, 132, 228, 0.7);
+  outline-offset: 2px;
+}
+
+.jw-primary {
+  background: var(--jw-accent);
+}
+
+.jw-primary:hover:not(:disabled) {
+  background: #4a90e8;
+}
+
+.jw-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

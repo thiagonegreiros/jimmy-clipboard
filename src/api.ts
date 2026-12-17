@@ -69,3 +69,48 @@ export const onHistoryChanged = (cb: () => void): Promise<UnlistenFn> =>
   listen("history:changed", () => cb());
 export const onCaptureOpen = (cb: (path: string) => void): Promise<UnlistenFn> =>
   listen<{ path: string }>("capture:open", (e) => cb(e.payload.path));
+
+// --- Instalador (janela "welcome", só no modo boas-vindas do AppImage) ---
+
+export type InstallState = "not_installed" | "same_version" | "other_version" | "unsupported";
+
+export interface InstallStatus {
+  state: InstallState;
+  /** Versão deste AppImage, ex. "0.1.0". */
+  runningVersion: string;
+  /** Versão registrada em install.json, ou null. */
+  installedVersion: string | null;
+  /** Em "unsupported": o motivo em pt-BR, ex. "Sessão detectada: KDE (x11). O Jimmy Clipboard é feito para GNOME 50 no Wayland." */
+  unsupportedReason: string | null;
+  /** Valor atual de org.gnome.shell.keybindings toggle-message-tray, ex. ["<Super>v", "<Super>m"]. */
+  messageTray: string[];
+  /** Se o Super+V vai ser tirado da bandeja (está na lista hoje). */
+  freesSuperV: boolean;
+  /** Caminho de destino, ex. "/home/fulano/Applications/jimmy-clipboard.AppImage". */
+  target: string;
+}
+
+export interface InstallStep {
+  /** Texto do passo em pt-BR, ex. "Copiar o app para ~/Applications". */
+  label: string;
+  ok: boolean;
+  /** Detalhe ou erro, pode ser vazio. */
+  detail: string;
+}
+
+export interface InstallReport {
+  ok: boolean;
+  steps: InstallStep[];
+  /** Se os arquivos da extensão mudaram (pede sair e entrar na sessão). */
+  needsRelogin: boolean;
+  /** Caminho do binário antigo dos scripts (~/.local/bin/jimmy-clipboard) se existir, senão null. */
+  legacyBinary: string | null;
+}
+
+export const installStatus = () => invoke<InstallStatus>("install_status");
+/** Instala ou atualiza. Nunca rejeita por um passo que falhou: o passo vem com ok=false. */
+export const runInstall = () => invoke<InstallReport>("run_install");
+/** Roda gnome-session-quit --logout (o GNOME pede confirmação). */
+export const logout = () => invoke<void>("logout");
+/** Encerra o processo (no modo boas-vindas não há mais nada rodando). */
+export const quitApp = () => invoke<void>("quit_app");

@@ -1,0 +1,73 @@
+# CN6: terminal (HOME=<T>/home)
+## antes
+  <T>/home/Applications/jimmy-clipboard.AppImage ausente
+  <T>/home/.local/share/gnome-shell/extensions/jimmy-clipboard@thiagonegreiros.github.io/schemas/gschemas.compiled ausente
+  <T>/home/.local/share/dbus-1/services/io.github.thiagonegreiros.JimmyClipboard.service ausente
+  <T>/home/.local/share/applications/jimmy-clipboard.desktop ausente
+  <T>/home/.local/share/icons/hicolor/128x128/apps/jimmy-clipboard.png ausente
+  <T>/home/.local/share/jimmy-clipboard/install.json ausente
+  <T>/home/.local/share/jimmy-clipboard/history.db ausente
+  <T>/home/Pictures/Screenshots/jimmy-teste.png ausente
+  enabled-extensions: ['jimmy-test-helper@local']
+  toggle-message-tray: ['<Super>v', '<Super>m']
+  processos do app: []
+## $ <Downloads>/jimmy-clipboard_0.1.0_amd64.AppImage --install
+[ok   ] Copiar o app para ~/Applications: ~/Applications/jimmy-clipboard.AppImage
+[ok   ] Instalar a extensão do GNOME Shell: ~/.local/share/gnome-shell/extensions/jimmy-clipboard@thiagonegreiros.github.io
+[ok   ] Ativar a extensão: ativa a partir da próxima sessão
+[ok   ] Registrar a ativação D-Bus: ~/.local/share/dbus-1/services/io.github.thiagonegreiros.JimmyClipboard.service
+[ok   ] Criar "Jimmy Clipboard" no menu: Jimmy Clipboard
+[ok   ] Liberar o Super+V: a bandeja de notificações fica sem o Super+V
+[ok   ] Registrar a instalação: ~/.local/share/jimmy-clipboard/install.json
+[ok   ] Encerrar a versão em execução: nenhuma em execução
+Pronto. Saia e entre de novo na sessão para ativar a extensão.
+código: 0
+## depois do --install
+  <T>/home/Applications/jimmy-clipboard.AppImage existe
+  <T>/home/.local/share/gnome-shell/extensions/jimmy-clipboard@thiagonegreiros.github.io/schemas/gschemas.compiled existe
+  <T>/home/.local/share/dbus-1/services/io.github.thiagonegreiros.JimmyClipboard.service existe
+  <T>/home/.local/share/applications/jimmy-clipboard.desktop existe
+  <T>/home/.local/share/icons/hicolor/128x128/apps/jimmy-clipboard.png existe
+  <T>/home/.local/share/jimmy-clipboard/install.json existe
+  <T>/home/.local/share/jimmy-clipboard/history.db ausente
+  <T>/home/Pictures/Screenshots/jimmy-teste.png ausente
+  enabled-extensions: ['jimmy-test-helper@local', 'jimmy-clipboard@thiagonegreiros.github.io']
+  toggle-message-tray: ['<Super>m']
+  processos do app: []
+  Exec do .service: Exec=<T>/home/Applications/jimmy-clipboard.AppImage
+  install.json: {"version":"0.1.0","previousMessageTray":["<Super>v","<Super>m"]}
+## dado: app aberto pelo menu (cria o histórico) e um print em Pictures/Screenshots
+  <T>/home/Applications/jimmy-clipboard.AppImage existe
+  <T>/home/.local/share/gnome-shell/extensions/jimmy-clipboard@thiagonegreiros.github.io/schemas/gschemas.compiled existe
+  <T>/home/.local/share/dbus-1/services/io.github.thiagonegreiros.JimmyClipboard.service existe
+  <T>/home/.local/share/applications/jimmy-clipboard.desktop existe
+  <T>/home/.local/share/icons/hicolor/128x128/apps/jimmy-clipboard.png existe
+  <T>/home/.local/share/jimmy-clipboard/install.json existe
+  <T>/home/.local/share/jimmy-clipboard/history.db existe
+  <T>/home/Pictures/Screenshots/jimmy-teste.png existe
+  enabled-extensions: ['jimmy-test-helper@local', 'jimmy-clipboard@thiagonegreiros.github.io']
+  toggle-message-tray: ['<Super>m']
+  processos do app: [3608763 3608769 ]
+## $ ~/Applications/jimmy-clipboard.AppImage --uninstall
+[ok   ] Encerrar o app em execução: encerrado (PID 3608763)
+[ok   ] Remover a extensão do GNOME Shell: removida
+[ok   ] Remover a ativação D-Bus: removido
+[ok   ] Remover "Jimmy Clipboard" do menu: removido
+[ok   ] Devolver o Super+V à bandeja de notificações: bandeja de notificações de volta em ['<Super>v', '<Super>m']
+[ok   ] Apagar o app de ~/Applications: removido
+[ok   ] Apagar o registro da instalação: removido
+Seu histórico continua em ~/.local/share/jimmy-clipboard; apague a pasta se não quiser mais.
+código: 0
+## depois do --uninstall
+  <T>/home/Applications/jimmy-clipboard.AppImage ausente
+  <T>/home/.local/share/gnome-shell/extensions/jimmy-clipboard@thiagonegreiros.github.io/schemas/gschemas.compiled ausente
+  <T>/home/.local/share/dbus-1/services/io.github.thiagonegreiros.JimmyClipboard.service ausente
+  <T>/home/.local/share/applications/jimmy-clipboard.desktop ausente
+  <T>/home/.local/share/icons/hicolor/128x128/apps/jimmy-clipboard.png ausente
+  <T>/home/.local/share/jimmy-clipboard/install.json ausente
+  <T>/home/.local/share/jimmy-clipboard/history.db existe
+  <T>/home/Pictures/Screenshots/jimmy-teste.png existe
+  enabled-extensions: ['jimmy-test-helper@local']
+  toggle-message-tray: ['<Super>v', '<Super>m']
+  processos do app: []
+  pasta de dados: history.db history.db-shm history.db-wal images 
