@@ -1,0 +1,7 @@
+{
+  "uuid": "bateria-dispositivos@negreiros.local",
+  "name": "Bateria dos Dispositivos",
+  "description": "Mostra na barra superior o nível de bateria dos dispositivos conectados (fones, mouse, teclado, controle...).",
+  "shell-version": ["50"],
+  "version": 1
+}

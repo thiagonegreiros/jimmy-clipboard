@@ -93,6 +93,10 @@ cd src-tauri && cargo test && cargo clippy --all-targets
 
 As ideias de features e de UX vieram do [PastePlus](https://github.com/k7airos/PastePlus) e do [flameshot](https://github.com/flameshot-org/flameshot). Nenhum código deles foi usado.
 
+## Outras ferramentas
+
+- [`bateria-dispositivos/`](bateria-dispositivos/): extensão do GNOME Shell que mostra na barra superior a bateria dos fones, mouse, teclado e controles conectados.
+
 ## Licença
 
 MIT
