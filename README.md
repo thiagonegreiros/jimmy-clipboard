@@ -85,7 +85,7 @@ cd src-tauri && cargo test && cargo clippy --all-targets
 
 ## Limitações
 
-- O print cobre um monitor só.
+- O print cobre um monitor só: o monitor em que está o ponteiro quando você aperta `Shift+Super+S`.
 - Arquivos copiados no Nautilus entram como texto (a lista de caminhos).
 - Só GNOME. KDE, Sway e X11 não estão no escopo agora.
 

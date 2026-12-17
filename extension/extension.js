@@ -57,6 +57,7 @@ export default class JimmyClipboardExtension extends Extension {
         this._pendingSource = '';
         this._lastWindow = null;
         this._lastWindowUnmanagedId = 0;
+        this._captureMonitor = -1;
         this._windowHandlers = new Map();
 
         this._selection = global.display.get_selection();
@@ -202,12 +203,17 @@ export default class JimmyClipboardExtension extends Extension {
         if (GLib.mkdir_with_parents(dir, 0o700) !== 0)
             throw new Error(`não consegui criar ${dir}`);
 
+        // O print é do monitor em que está o ponteiro, e o editor abre nesse monitor.
+        const monitor = global.display.get_current_monitor();
+        const {x, y, width, height} = global.display.get_monitor_geometry(monitor);
+        this._captureMonitor = monitor;
+
         const path = GLib.build_filenamev([dir, `capture-${Date.now()}.png`]);
         const file = Gio.File.new_for_path(path);
         const stream = file.replace(null, false, Gio.FileCreateFlags.PRIVATE, null);
         try {
-            // Shell.Screenshot.prototype.screenshot já é promisificado pelo shell (ui/screenshot.js).
-            await new Shell.Screenshot().screenshot(false, stream);
+            // Shell.Screenshot.prototype.screenshot_area já é promisificado pelo shell (ui/screenshot.js).
+            await new Shell.Screenshot().screenshot_area(x, y, width, height, stream);
         } catch (e) {
             stream.close(null);
             file.delete(null);
@@ -280,6 +286,8 @@ export default class JimmyClipboardExtension extends Extension {
         const title = win.get_title();
         if (title === TITLE_CAPTURE) {
             win.make_above();
+            if (this._captureMonitor >= 0 && win.get_monitor() !== this._captureMonitor)
+                win.move_to_monitor(this._captureMonitor);
             win.activate(global.display.get_current_time_roundtrip());
         } else if (title === TITLE_HISTORY) {
             win.make_above();
